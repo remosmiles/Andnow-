@@ -5,50 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KAPO Uri Umfrage</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
-        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e9ecef; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); width: 100%; max-width: 550px; }
         .step { display: none; }
         .step.active { display: block; }
-        h2 { color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px; }
-        label { display: block; margin: 15px 0 5px; font-weight: bold; }
-        input, select, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
-        button { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        h2 { color: #003366; border-bottom: 3px solid #003366; padding-bottom: 10px; margin-bottom: 25px; }
+        label { display: block; margin: 20px 0 8px; font-weight: bold; color: #333; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 30px; }
+        button { padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; }
         .btn-next { background-color: #003366; color: white; }
-        .btn-back { background-color: #ccc; }
-        .summary-item { margin-bottom: 10px; padding: 10px; background: #f9f9f9; border-left: 4px solid #003366; }
+        .btn-next:hover { background-color: #002244; }
+        .btn-back { background-color: #adb5bd; color: white; }
+        .summary-box { background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #dee2e6; margin-top: 10px; }
+        .summary-item { margin-bottom: 12px; }
+        .summary-label { color: #666; font-size: 0.9em; display: block; }
+        .summary-value { font-weight: bold; color: #003366; font-size: 1.1em; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <form id="surveyForm" action="https://formspree.io/f/DEIN_FORMSPREE_KEY" method="POST">
+    <form id="surveyForm" action="https://formspree.io/f/mwvnbkdn" method="POST">
         
         <div class="step active" id="step1">
-            <h2>KAPO Uri - Dienstzeit</h2>
+            <h2>1. Dienstzeit bei der KAPO</h2>
             <label>Bist du PA (Polizeiaspirant)?</label>
-            <select name="Ist_PA" id="istPA">
-                <option value="Nein">Nein</option>
-                <option value="Ja">Ja</option>
+            <select name="Status" id="status">
+                <option value="Polizist">Nein (bereits Polizist)</option>
+                <option value="Polizeiaspirant">Ja (PA)</option>
             </select>
             
             <label>Wie lange arbeitest du schon bei der KAPO Uri?</label>
-            <input type="text" name="Dienstjahre" placeholder="z.B. 5 Jahre" required>
+            <input type="text" name="Dienstjahre" placeholder="z.B. 4 Jahre oder 'seit 2020'" required>
             
             <div class="btn-group">
-                <span></span>
-                <button type="button" class="btn-next" onclick="nextStep(2)">Weiter</button>
+                <span></span> <button type="button" class="btn-next" onclick="nextStep(2)">Weiter</button>
             </div>
         </div>
 
         <div class="step" id="step2">
-            <h2>Berufswahl</h2>
+            <h2>2. Rückblick</h2>
             <label>Würdest du den Schritt zum Polizisten nochmals wählen?</label>
-            <select name="Nochmals_Polizist">
-                <option value="Ja, auf jeden Fall">Ja, auf jeden Fall</option>
+            <select name="Berufswahl_nochmals">
+                <option value="Definitiv Ja">Definitiv Ja</option>
                 <option value="Eher Ja">Eher Ja</option>
                 <option value="Eher Nein">Eher Nein</option>
-                <option value="Nein, sicher nicht">Nein, sicher nicht</option>
+                <option value="Nein">Nein</option>
             </select>
             
             <div class="btn-group">
@@ -58,30 +61,34 @@
         </div>
 
         <div class="step" id="step3">
-            <h2>Deine Zukunft</h2>
+            <h2>3. Zukunftspläne</h2>
             <label>Wo siehst du dich in 5 Jahren?</label>
-            <textarea name="Zukunft_5_Jahre" rows="3" placeholder="Deine Pläne..."></textarea>
+            <textarea name="Zukunft_in_5_Jahren" rows="3" placeholder="Deine Vision..."></textarea>
             
-            <label>Welches Nebenamt / welche Funktion wünscht du dir?</label>
-            <input type="text" name="Wunschfunktion" placeholder="z.B. Greni, Instruktor, etc.">
+            <label>Welches Nebenamt oder welche Funktion wünscht du dir?</label>
+            <input type="text" name="Wunschfunktion" placeholder="z.B. Verkehrsinstruktion, Greni, etc.">
             
             <div class="btn-group">
                 <button type="button" class="btn-back" onclick="prevStep(2)">Zurück</button>
-                <button type="button" class="btn-next" onclick="showSummary()">Zur Zusammenfassung</button>
+                <button type="button" class="btn-next" onclick="generateSummary()">Zusammenfassung</button>
             </div>
         </div>
 
         <div class="step" id="step4">
             <h2>Zusammenfassung</h2>
-            <div id="summaryContent"></div>
+            <div id="summaryDisplay" class="summary-box"></div>
             
-            <p>Nach dem Absenden wirst du automatisch weitergeleitet.</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #555;">
+                Die Daten werden direkt an <strong>remo.tresch@ur.ch</strong> gesendet.
+            </p>
+            
+            <input type="text" name="_gotcha" style="display:none">
             
             <input type="hidden" name="_next" value="https://www.bullenpower-uri.ch">
             
             <div class="btn-group">
-                <button type="button" class="btn-back" onclick="prevStep(3)">Korrektur</button>
-                <button type="submit" class="btn-next">Daten an Remo senden & Beenden</button>
+                <button type="button" class="btn-back" onclick="prevStep(3)">Ändern</button>
+                <button type="submit" class="btn-next">Absenden & Beenden</button>
             </div>
         </div>
 
@@ -92,6 +99,7 @@
     function nextStep(step) {
         document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
         document.getElementById('step' + step).classList.add('active');
+        window.scrollTo(0, 0);
     }
 
     function prevStep(step) {
@@ -99,18 +107,31 @@
         document.getElementById('step' + step).classList.add('active');
     }
 
-    function showSummary() {
+    function generateSummary() {
         const form = document.getElementById('surveyForm');
         const formData = new FormData(form);
-        let html = "";
+        let summaryHtml = "";
         
+        // Labels für eine schönere Anzeige in der Zusammenfassung
+        const labelMap = {
+            'Status': 'Dein Status',
+            'Dienstjahre': 'Dienstzeit',
+            'Berufswahl_nochmals': 'Erneute Berufswahl',
+            'Zukunft_in_5_Jahren': 'Zukunft (5 Jahre)',
+            'Wunschfunktion': 'Wunsch-Nebenamt'
+        };
+
         formData.forEach((value, key) => {
-            if(key !== "_next") {
-                html += `<div class="summary-item"><strong>${key.replace('_', ' ')}:</strong> ${value}</div>`;
+            if(key !== "_next" && key !== "_gotcha" && value.trim() !== "") {
+                summaryHtml += `
+                    <div class="summary-item">
+                        <span class="summary-label">${labelMap[key] || key}</span>
+                        <span class="summary-value">${value}</span>
+                    </div>`;
             }
         });
         
-        document.getElementById('summaryContent').innerHTML = html;
+        document.getElementById('summaryDisplay').innerHTML = summaryHtml;
         nextStep(4);
     }
 </script>
