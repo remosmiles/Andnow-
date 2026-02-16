@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAPO Uri Umfrage</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        .step { display: none; }
+        .step.active { display: block; }
+        h2 { color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        button { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-next { background-color: #003366; color: white; }
+        .btn-back { background-color: #ccc; }
+        .summary-item { margin-bottom: 10px; padding: 10px; background: #f9f9f9; border-left: 4px solid #003366; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="surveyForm" action="https://formspree.io/f/DEIN_FORMSPREE_KEY" method="POST">
+        
+        <div class="step active" id="step1">
+            <h2>KAPO Uri - Dienstzeit</h2>
+            <label>Bist du PA (Polizeiaspirant)?</label>
+            <select name="Ist_PA" id="istPA">
+                <option value="Nein">Nein</option>
+                <option value="Ja">Ja</option>
+            </select>
+            
+            <label>Wie lange arbeitest du schon bei der KAPO Uri?</label>
+            <input type="text" name="Dienstjahre" placeholder="z.B. 5 Jahre" required>
+            
+            <div class="btn-group">
+                <span></span>
+                <button type="button" class="btn-next" onclick="nextStep(2)">Weiter</button>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <h2>Berufswahl</h2>
+            <label>Würdest du den Schritt zum Polizisten nochmals wählen?</label>
+            <select name="Nochmals_Polizist">
+                <option value="Ja, auf jeden Fall">Ja, auf jeden Fall</option>
+                <option value="Eher Ja">Eher Ja</option>
+                <option value="Eher Nein">Eher Nein</option>
+                <option value="Nein, sicher nicht">Nein, sicher nicht</option>
+            </select>
+            
+            <div class="btn-group">
+                <button type="button" class="btn-back" onclick="prevStep(1)">Zurück</button>
+                <button type="button" class="btn-next" onclick="nextStep(3)">Weiter</button>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <h2>Deine Zukunft</h2>
+            <label>Wo siehst du dich in 5 Jahren?</label>
+            <textarea name="Zukunft_5_Jahre" rows="3" placeholder="Deine Pläne..."></textarea>
+            
+            <label>Welches Nebenamt / welche Funktion wünscht du dir?</label>
+            <input type="text" name="Wunschfunktion" placeholder="z.B. Greni, Instruktor, etc.">
+            
+            <div class="btn-group">
+                <button type="button" class="btn-back" onclick="prevStep(2)">Zurück</button>
+                <button type="button" class="btn-next" onclick="showSummary()">Zur Zusammenfassung</button>
+            </div>
+        </div>
+
+        <div class="step" id="step4">
+            <h2>Zusammenfassung</h2>
+            <div id="summaryContent"></div>
+            
+            <p>Nach dem Absenden wirst du automatisch weitergeleitet.</p>
+            
+            <input type="hidden" name="_next" value="https://www.bullenpower-uri.ch">
+            
+            <div class="btn-group">
+                <button type="button" class="btn-back" onclick="prevStep(3)">Korrektur</button>
+                <button type="submit" class="btn-next">Daten an Remo senden & Beenden</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    function nextStep(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+    }
+
+    function prevStep(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+    }
+
+    function showSummary() {
+        const form = document.getElementById('surveyForm');
+        const formData = new FormData(form);
+        let html = "";
+        
+        formData.forEach((value, key) => {
+            if(key !== "_next") {
+                html += `<div class="summary-item"><strong>${key.replace('_', ' ')}:</strong> ${value}</div>`;
+            }
+        });
+        
+        document.getElementById('summaryContent').innerHTML = html;
+        nextStep(4);
+    }
+</script>
+
+</body>
+</html>
