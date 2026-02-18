@@ -3,18 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAPO Uri Umfrage</title>
+    <title>KAPO Uri Umfrage - Tactical</title>
     <style>
         :root {
-            --primary-color: #003366;
-            --accent-color: #0056b3;
-            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            --card-bg: rgba(255, 255, 255, 0.95);
+            --bg-dark: #0a0e14;
+            --card-bg: #161b22;
+            --primary-blue: #00aaff; /* Leuchtendes Blau für Akzente */
+            --input-bg: #0d1117;
+            --text-main: #e6edf3;
+            --text-dim: #8b949e;
         }
 
         body { 
-            font-family: 'Inter', -apple-system, sans-serif; 
-            background: var(--bg-gradient);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            color: var(--text-main);
             min-height: 100vh;
             display: flex; 
             align-items: center;
@@ -26,107 +30,111 @@
         .container { 
             background: var(--card-bg); 
             padding: 40px; 
-            border-radius: 20px; 
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            border-radius: 12px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 15px rgba(0, 170, 255, 0.1); 
             width: 100%; 
-            max-width: 500px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.3);
+            max-width: 450px;
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
-        .step { display: none; animation: fadeIn 0.4s ease-out; }
-        .step.active { display: block; }
+        .progress-bar {
+            height: 3px;
+            background: #30363d;
+            margin-bottom: 35px;
+            border-radius: 2px;
+        }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            box-shadow: 0 0 10px var(--primary-blue);
+            transition: width 0.4s ease;
+            width: 33%;
         }
 
         h2 { 
-            color: var(--primary-color); 
-            font-size: 1.5rem;
-            margin-bottom: 25px;
+            color: var(--text-main); 
+            font-size: 1.4rem;
+            margin-bottom: 30px;
             text-align: center;
-            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 15px;
         }
 
         label { 
             display: block; 
-            margin: 20px 0 8px; 
-            font-weight: 600; 
-            color: #444; 
-            font-size: 0.95rem;
+            margin: 20px 0 10px; 
+            font-weight: 500; 
+            color: var(--primary-blue);
+            font-size: 0.9rem;
         }
 
         input, select, textarea { 
             width: 100%; 
-            padding: 14px; 
-            margin-bottom: 10px; 
-            border: 2px solid #eee; 
-            border-radius: 10px; 
+            padding: 12px; 
+            background: var(--input-bg);
+            border: 1px solid #30363d;
+            border-radius: 6px; 
+            color: white;
             box-sizing: border-box; 
             font-size: 16px; 
-            transition: all 0.3s ease;
-            background: #fdfdfd;
+            transition: all 0.2s ease;
         }
 
         input:focus, select:focus, textarea:focus { 
             outline: none; 
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1);
-            background: #fff;
+            border-color: var(--primary-blue);
+            background: #1c2128;
         }
 
         .btn-group { 
             display: flex; 
-            gap: 15px;
-            margin-top: 35px; 
+            gap: 12px;
+            margin-top: 40px; 
         }
 
         button { 
             flex: 1;
             padding: 14px; 
             border: none; 
-            border-radius: 10px; 
+            border-radius: 6px; 
             cursor: pointer; 
             font-weight: bold; 
-            font-size: 16px; 
+            font-size: 15px; 
+            text-transform: uppercase;
             transition: all 0.3s; 
         }
 
         .btn-next { 
-            background-color: var(--primary-color); 
-            color: white; 
-            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+            background-color: var(--primary-blue); 
+            color: #000; 
         }
 
         .btn-next:hover { 
-            background-color: var(--accent-color); 
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0, 51, 102, 0.3);
+            background-color: #55ccff;
+            box-shadow: 0 0 15px rgba(0, 170, 255, 0.4);
+            transform: translateY(-1px);
         }
 
         .btn-back { 
-            background-color: #e9ecef; 
-            color: #666; 
-            flex: 0.5;
+            background-color: transparent; 
+            color: var(--text-dim); 
+            border: 1px solid #30363d;
         }
 
-        .btn-back:hover { background-color: #dee2e6; }
-
-        .progress-bar {
-            height: 4px;
-            background: #eee;
-            margin-bottom: 30px;
-            border-radius: 2px;
-            overflow: hidden;
+        .btn-back:hover { 
+            color: white;
+            border-color: var(--text-dim);
         }
 
-        .progress-fill {
-            height: 100%;
-            background: var(--primary-color);
-            transition: width 0.4s ease;
-            width: 33%;
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
@@ -136,19 +144,19 @@
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
     
     <form id="surveyForm" action="https://formspree.io/f/mwvnbkdn" method="POST">
-        <input type="hidden" name="_subject" value="KAPO Uri Umfrage: Neue Antwort">
         <input type="hidden" name="_next" value="https://www.bullenpower-uri.ch">
-        
+        <input type="hidden" name="_subject" value="Neue Antwort: Umfrage KAPO Uri">
+
         <div class="step active" id="step1">
             <h2>1. Dienstzeit</h2>
-            <label>Dein Status</label>
+            <label>Aktueller Status</label>
             <select name="Status">
-                <option value="Polizist">Bereits Polizist</option>
+                <option value="Polizist">Polizist</option>
                 <option value="Polizeiaspirant">Polizeiaspirant (PA)</option>
             </select>
             
-            <label>Wie lange bist du bei der KAPO Uri?</label>
-            <input type="text" name="Dienstjahre" placeholder="z.B. 4 Jahre" required>
+            <label>Dienstjahre bei der KAPO Uri</label>
+            <input type="text" name="Dienstjahre" placeholder="z.B. 5 Jahre" required>
             
             <div class="btn-group">
                 <button type="button" class="btn-next" onclick="nextStep(2)">Weiter</button>
@@ -157,7 +165,7 @@
 
         <div class="step" id="step2">
             <h2>2. Rückblick</h2>
-            <label>Würdest du den Schritt nochmals wählen?</label>
+            <label>Berufswahl erneut treffen?</label>
             <select name="Berufswahl_nochmals">
                 <option value="Definitiv Ja">Definitiv Ja</option>
                 <option value="Eher Ja">Eher Ja</option>
@@ -172,12 +180,12 @@
         </div>
 
         <div class="step" id="step3">
-            <h2>3. Zukunft</h2>
-            <label>Wo siehst du dich in 5 Jahren?</label>
-            <textarea name="Zukunft_in_5_Jahren" rows="3" placeholder="Deine Vision..."></textarea>
+            <h2>3. Fokus Zukunft</h2>
+            <label>Vision (5 Jahre)</label>
+            <textarea name="Zukunft_in_5_Jahren" rows="3" placeholder="Deine Pläne..."></textarea>
             
-            <label>Wunsch-Nebenamt / Funktion</label>
-            <input type="text" name="Wunschfunktion" placeholder="z.B. Greni, Instruktion...">
+            <label>Wunsch-Nebenamt</label>
+            <input type="text" name="Wunschfunktion" placeholder="z.B. Instruktor, Greni...">
             
             <div class="btn-group">
                 <button type="button" class="btn-back" onclick="prevStep(2)">Zurück</button>
@@ -194,7 +202,6 @@
         
         const progress = (step / 3) * 100;
         document.getElementById('progress').style.width = progress + '%';
-        window.scrollTo(0, 0);
     }
 
     function prevStep(step) {
@@ -203,7 +210,6 @@
         
         const progress = (step / 3) * 100;
         document.getElementById('progress').style.width = progress + '%';
-        window.scrollTo(0, 0);
     }
 </script>
 
